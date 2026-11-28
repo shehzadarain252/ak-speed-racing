@@ -177,13 +177,13 @@ namespace AKSpeedRacing
             Button button = CreateButton(parent, name, label, anchoredPos, size, null, color);
             EventTrigger trigger = button.gameObject.AddComponent<EventTrigger>();
             EventTrigger.Entry down = new EventTrigger.Entry();
-            down.eventID = EventTrigger.EventTriggerType.PointerDown;
+            down.eventID = EventTriggerType.PointerDown;
             down.callback.AddListener((data) => onHold(true));
             EventTrigger.Entry up = new EventTrigger.Entry();
-            up.eventID = EventTrigger.EventTriggerType.PointerUp;
+            up.eventID = EventTriggerType.PointerUp;
             up.callback.AddListener((data) => onHold(false));
             EventTrigger.Entry exit = new EventTrigger.Entry();
-            exit.eventID = EventTrigger.EventTriggerType.PointerExit;
+            exit.eventID = EventTriggerType.PointerExit;
             exit.callback.AddListener((data) => onHold(false));
             trigger.triggers.Add(down);
             trigger.triggers.Add(up);

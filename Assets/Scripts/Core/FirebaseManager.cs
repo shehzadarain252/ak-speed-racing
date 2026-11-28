@@ -53,7 +53,7 @@ namespace AKSpeedRacing
             {
                 FirebaseApp.CheckAndFixDependenciesAsync().ContinueWithOnMainThread(task =>
                 {
-                    DependencyStatus status = DependencyStatus.Unavailable;
+                    DependencyStatus status = DependencyStatus.UnavailableOther;
                     try
                     {
                         if (task.Status == TaskStatus.RanToCompletion)
@@ -82,7 +82,7 @@ namespace AKSpeedRacing
                     {
                         app = FirebaseApp.DefaultInstance;
                         FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
-                        Crashlytics.SetCrashlyticsCollectionEnabled(true);
+                        Crashlytics.IsCrashlyticsCollectionEnabled = true;
                         IsReady = true;
                         SetSelectedCarProperty();
                         FirebaseAnalytics.LogEvent("game_start");
