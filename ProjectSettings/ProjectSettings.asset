@@ -28,6 +28,6 @@ PlayerSettings:
     Android: 4
   managedStrippingLevel: 0
   stripEngineCode: 0
-  activeInputHandler: 1
+  activeInputHandler: 0
   graphicsJobs: 0
   bakeCollisionMeshes: 0
