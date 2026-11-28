@@ -87,6 +87,11 @@ jobs:
           androidVersionCode: 1
           buildName: AKSpeedRacing
           skipActivation: true
+          # Explicit build method: BuildScript sets the two scenes by path
+          # and calls BuildPipeline.BuildPlayer. Without this, the builder's
+          # default path built the (untitled) open scene instead of the
+          # EditorBuildSettings scenes ("Cannot build untitled scene").
+          buildMethod: AKSpeedRacing.BuildScript.BuildAndroidAPK
           # The container must reach packages.google.com (Firebase) and
           # package.openupm.com (AdMob) to resolve UPM packages — there is
           # no packages-lock.json committed, so every build resolves from
