@@ -38,7 +38,14 @@ namespace AKSpeedRacing
 
         private static void BuildAndroid(string fileName, BuildOptions options)
         {
-            string outputPath = System.IO.Path.Combine("Builds/Android", fileName);
+            // Output under lowercase "build/Android": game-ci's unity-builder
+            // expects the APK at build/<targetPlatform>/<buildName>.apk and
+            // reports the step failed when it is not there, even though
+            // Unity's own build succeeded (run 46180516501 built the APK
+            // fine at Builds/Android/ but the step still failed with
+            // exit code 1 because game-ci could not find build/Android/).
+            // The workflow's Upload APK step also reads build/Android.
+            string outputPath = System.IO.Path.Combine("build/Android", fileName);
 
             BuildPlayerOptions buildOptions = new BuildPlayerOptions();
             buildOptions.scenes = EnabledScenes;
