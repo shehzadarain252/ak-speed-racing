@@ -75,7 +75,7 @@ jobs:
             -v "$RUNNER_TEMP/_github_home:/github/home" \
             -v "$GITHUB_WORKSPACE:/github/workspace" \
             unityci/editor:ubuntu-2022.3.62f1-linux-il2cpp-3 \
-            /opt/Unity/Editor/Unity -batchmode -nographics -quit \
+            unity-editor -batchmode -nographics -quit \
               -projectPath /github/workspace \
               -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" \
               -logFile /dev/stdout
