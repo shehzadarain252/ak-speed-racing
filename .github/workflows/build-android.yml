@@ -78,8 +78,11 @@ jobs:
           # launcher manifest, and a stale cached Library/Bee kept the old
           # minSdk 23 even after the custom manifest forced 24.
           key: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt', 'ProjectSettings/ProjectSettings.asset', 'Assets/Plugins/Android/AndroidManifest.xml', 'Assets/Plugins/Android/mainTemplate.gradle', 'Assets/Plugins/Android/gradleTemplate.properties') }}
-          restore-keys: |
-            Library-Android-
+          # NO restore-keys fallback: it restored the STALE Library when the
+          # key changed, so Unity kept building with the old generated
+          # Gradle project (targetSdk stayed 35 even after ProjectSettings
+          # was changed to 34). A cache miss now means a fresh Library
+          # rebuild — slower, but it actually uses the current files.
 
       - name: Activate Unity license
         # The Unity account has a Personal seat listed as "Not activated".
