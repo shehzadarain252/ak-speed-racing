@@ -20,7 +20,7 @@ PlayerSettings:
   buildNumber:
     Android: 1
   AndroidBundleVersionCode: 1
-  androidTargetSdkVersion: 35
+  androidTargetSdkVersion: 34
   androidMinSdkVersion: 24
   scriptingBackend:
     Android: 1

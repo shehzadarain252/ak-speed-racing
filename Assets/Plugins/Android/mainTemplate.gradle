@@ -45,7 +45,7 @@ android {
         // Kotlin stdlib 2.0.21, which the R8/D8 in AGP 7.5.1 cannot dex
         // — it crashes with com.android.tools.r8.kotlin.H.)
         minSdkVersion 23
-        targetSdkVersion **TARGETSDKVERSION**
+        targetSdkVersion 34
         ndk {
             abiFilters **ABIFILTERS**
         }
