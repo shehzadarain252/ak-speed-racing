@@ -76,18 +76,6 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
 
-      - name: Fix DNS for packages.google.com
-        # The runner's DNS (127.0.0.53) returns NXDOMAIN for
-        # packages.google.com, so the Unity build cannot resolve the
-        # Firebase UPM packages (OpenUPM works fine, but it does not host
-        # Firebase). Point the runner at Google's public DNS instead; the
-        # build container uses the host network, so it inherits this.
-        run: |
-          echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf
-          echo "nameserver 8.8.4.4" | sudo tee -a /etc/resolv.conf
-          nslookup packages.google.com || true
-          curl -sI --max-time 15 https://packages.google.com/ | head -3 || true
-
       - name: Build APK
         # CLI-based builder (v6) shares the v3 activator's licensing state,
         # so no UNITY_LICENSE is needed. skipActivation: the seat was
