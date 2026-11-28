@@ -60,12 +60,14 @@ jobs:
             Library-Android-
 
       - name: Activate Unity license (manual)
-        # game-ci/unity-activate@v2 cannot run here: it hardcodes the
-        # unityci/editor "-1" Docker image, which does not exist for
-        # Unity 2022.3.62f1 (only -3/-4 exist), and it has no
-        # email/password-only Personal activation path. So activate the
-        # Personal license directly with the Unity editor CLI, using the
-        # -3 image that exists, then hand the license file to the builder.
+        # The Unity account has a Personal seat listed as "Not activated"
+        # (see id.unity.com > My Seats). The editor in batchmode cannot
+        # bootstrap it: it requests the headless entitlement and Unity's
+        # server returns 0 entitlements for a seat that was never
+        # activated. Activate the seat with the GUI editor under a
+        # virtual display (xvfb), which is how a "Not activated" seat is
+        # normally activated, then hand the license file to the builder.
+        timeout-minutes: 20
         run: |
           mkdir -p "$RUNNER_TEMP/_github_home"
           docker run --rm \
@@ -75,10 +77,7 @@ jobs:
             -v "$RUNNER_TEMP/_github_home:/github/home" \
             -v "$GITHUB_WORKSPACE:/github/workspace" \
             unityci/editor:ubuntu-2022.3.62f1-linux-il2cpp-3 \
-            unity-editor -batchmode -nographics -quit \
-              -projectPath /github/workspace \
-              -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" \
-              -logFile /dev/stdout
+            bash -c 'if ! command -v xvfb-run >/dev/null 2>&1; then apt-get update -qq && apt-get install -y -qq xvfb; fi; xvfb-run -a unity-editor -quit -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" -projectPath /github/workspace -logFile /dev/stdout'
           LICENSE_FILE="$RUNNER_TEMP/_github_home/.local/share/unity3d/Unity/Unity_lic.ulf"
           if [ -f "$LICENSE_FILE" ]; then
             echo "License file created, passing it to the builder."
