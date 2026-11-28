@@ -77,12 +77,14 @@ jobs:
           # cache key: the manifest merger reads minSdk from the generated
           # launcher manifest, and a stale cached Library/Bee kept the old
           # minSdk 23 even after the custom manifest forced 24.
-          key: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt', 'ProjectSettings/ProjectSettings.asset', 'Assets/Plugins/Android/AndroidManifest.xml', 'Assets/Plugins/Android/mainTemplate.gradle', 'Assets/Plugins/Android/gradleTemplate.properties') }}
-          # NO restore-keys fallback: it restored the STALE Library when the
-          # key changed, so Unity kept building with the old generated
-          # Gradle project (targetSdk stayed 35 even after ProjectSettings
-          # was changed to 34). A cache miss now means a fresh Library
-          # rebuild — slower, but it actually uses the current files.
+          key: Library-Android-v2-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt', 'ProjectSettings/ProjectSettings.asset', 'Assets/Plugins/Android/AndroidManifest.xml', 'Assets/Plugins/Android/mainTemplate.gradle', 'Assets/Plugins/Android/gradleTemplate.properties') }}
+          # Key bumped to v2: the v1 cache was POISONED — the build that
+          # changed targetSdk to 34 ran with a restore-keys-restored stale
+          # Library and then saved that stale Library under the new key,
+          # so the exact key kept matching a Library whose generated
+          # Gradle project still targets API 35. v2 forces one fresh
+          # Library rebuild from the current files. NO restore-keys:
+          # a cache miss must rebuild fresh, never restore stale state.
 
       - name: Activate Unity license
         # The Unity account has a Personal seat listed as "Not activated".
