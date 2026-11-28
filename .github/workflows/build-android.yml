@@ -5,8 +5,10 @@
 #   2. Activates the Unity Personal license ONLINE from UNITY_EMAIL +
 #      UNITY_PASSWORD (manual .ulf activation no longer works for Personal
 #      licences — Unity removed it; UNITY_LICENSE may be left empty).
-#   3. Builds an unsigned test APK (always) and a signed AAB (only when
-#      the Android keystore secrets exist).
+#   3. Builds an unsigned test APK. (The signed AAB job was removed on
+#      2026-11-28: GitHub rejects `secrets` in a job `if:`, which broke
+#      every dispatch; the AAB job comes back once the keystore secrets
+#      exist — see BUILD_GUIDE.md.)
 #   4. Uploads both as downloadable workflow artifacts.
 #   5. Returns the license so the Personal activation limit is not used up.
 #
@@ -71,54 +73,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AKSpeedRacing-APK
-          path: build/Android
-
-      - name: Return Unity license
-        uses: game-ci/unity-return-license@v2
-        if: always()
-
-  build-aab:
-    name: Build signed AAB (release)
-    runs-on: ubuntu-latest
-    # Only runs once the keystore secrets exist; see BUILD_GUIDE.md.
-    if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
-    steps:
-      - name: Checkout project
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          lfs: true
-
-      - name: Cache Unity Library
-        uses: actions/cache@v4
-        with:
-          path: Library
-          key: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}
-          restore-keys: |
-            Library-Android-
-
-      - name: Build AAB
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          unityVersion: ${{ env.UNITY_VERSION }}
-          targetPlatform: Android
-          androidAppBundle: true
-          androidVersionCode: 1
-          buildName: AKSpeedRacing
-          androidKeystoreName: user.keystore
-          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
-          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
-          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
-
-      - name: Upload AAB artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: AKSpeedRacing-AAB
           path: build/Android
 
       - name: Return Unity license
