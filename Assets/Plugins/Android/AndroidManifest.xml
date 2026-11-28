@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.akspeedracing.app">
+    <!-- minSdk 24: Firebase Analytics 24.0.0 requires API 24+. The generated
+         launcher manifest was coming out at 23 (the hand-written minimal
+         ProjectSettings.asset is not applying androidMinSdkVersion), which
+         broke the manifest merger. The merger takes the highest minSdk, so
+         this forces 24. -->
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
+    <application android:allowBackup="true">
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-4510714397469784~3085808158" />
+    </application>
+</manifest>
