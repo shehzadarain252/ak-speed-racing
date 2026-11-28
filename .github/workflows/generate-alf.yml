@@ -17,7 +17,10 @@ on:
 jobs:
   generateAlf:
     name: Generate .alf
-    runs-on: ubuntu-latest
+    # Pinned to 24.04: ubuntu-latest is now 26.04, whose libxml2 ships
+    # only as libxml2.so.16 — Unity 2022.3 needs libxml2.so.2, which
+    # 24.04 still provides. (2026-11-28: two failed runs on 26.04.)
+    runs-on: ubuntu-24.04
     steps:
       - name: Install Unity Editor system libraries
         run: |
