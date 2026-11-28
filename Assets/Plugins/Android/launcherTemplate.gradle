@@ -42,5 +42,8 @@ android {
     aaptOptions {
         noCompress = ['.unity3d', '.ress', '.resource', '.obb', '.bundle', '.unityexp'] + unityStreamingAssets.tokenize(', ')
         ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!*.meta:!*.pbxproj:!*.xcodeproj:!*.xcassets:!*~"
-    }
-}
+    }**PACKAGING_OPTIONS**
+    **SPLITS**
+    **BUILT_APK_LOCATION**
+}**REPOSITORIES**
+**POST_PROCESS**
