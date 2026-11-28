@@ -1,7 +1,6 @@
 using System;
 using System.Threading.Tasks;
 using Firebase;
-using Firebase.Analytics;
 using Firebase.Crashlytics;
 using Firebase.Extensions;
 using UnityEngine;
@@ -9,7 +8,19 @@ using UnityEngine;
 namespace AKSpeedRacing
 {
     /// <summary>
-    /// Firebase Analytics + Crashlytics (Firebase Unity SDK 14.2.0, UPM).
+    /// Firebase Crashlytics only (Firebase Unity SDK 12.0.0, UPM).
+    ///
+    /// NOTE (2026-11-28): Firebase Analytics is TEMPORARILY REMOVED.
+    /// Its Android library (play-services-measurement-api 22.0.0) cannot be
+    /// dexed by the R8/D8 bundled with AGP 7.5.1 (Unity 2022.3): the build
+    /// fails at :launcher:mergeExtDexRelease with
+    /// 'ERROR:D8: com.android.tools.r8.kotlin.H' + StackOverflowError, and
+    /// no stack/heap setting fixes it (Unity hardcodes the Gradle JVM args
+    /// and the env var does not reach the build container's daemon).
+    /// Crashlytics does NOT depend on the measurement library, so it dexes
+    /// fine. Analytics will be re-added once the D8 issue is resolved
+    /// (e.g. a newer AGP/R8) — the event helper names below are kept so
+    /// callers do not change; they just log to Crashlytics for now.
     ///
     /// Behaviour:
     ///  - Initialised once at startup from GameManager.Start, alongside ads.
@@ -26,7 +37,7 @@ namespace AKSpeedRacing
     {
         public static FirebaseManager Instance { get; private set; }
 
-        /// <summary>True once Firebase initialised and Analytics + Crashlytics are live.</summary>
+        /// <summary>True once Firebase initialised and Crashlytics is live.</summary>
         public bool IsReady { get; private set; }
 
         private FirebaseApp app;
@@ -74,20 +85,18 @@ namespace AKSpeedRacing
                     {
                         // Expected before google-services.json is added to
                         // Assets/: Firebase stays off and the game plays on.
-                        Debug.LogWarning("[FirebaseManager] Firebase unavailable (" + status + "). Analytics + Crashlytics are off; add google-services.json to Assets/ to enable them.");
+                        Debug.LogWarning("[FirebaseManager] Firebase unavailable (" + status + "). Crashlytics is off; add google-services.json to Assets/ to enable it.");
                         return;
                     }
 
                     try
                     {
                         app = FirebaseApp.DefaultInstance;
-                        FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
                         Crashlytics.IsCrashlyticsCollectionEnabled = true;
                         IsReady = true;
                         SetSelectedCarProperty();
-                        FirebaseAnalytics.LogEvent("game_start");
                         Crashlytics.Log("Firebase initialised; game started.");
-                        Debug.Log("[FirebaseManager] Firebase ready (Analytics + Crashlytics).");
+                        Debug.Log("[FirebaseManager] Firebase ready (Crashlytics).");
                     }
                     catch (Exception e)
                     {
@@ -101,8 +110,8 @@ namespace AKSpeedRacing
             }
         }
 
-        /// <summary>Records the selected car as an Analytics user property
-        /// (and a Crashlytics custom key). No-op until Firebase is ready.</summary>
+        /// <summary>Records the selected car as a Crashlytics custom key.
+        /// No-op until Firebase is ready.</summary>
         public static void SetSelectedCarProperty()
         {
             if (Instance == null || !Instance.IsReady)
@@ -115,7 +124,6 @@ namespace AKSpeedRacing
             {
                 carId = SaveManager.Instance.Data.selectedCarId;
             }
-            FirebaseAnalytics.SetUserProperty("selected_car", carId);
             Crashlytics.SetCustomKey("selected_car", carId);
         }
 
@@ -125,10 +133,7 @@ namespace AKSpeedRacing
             {
                 return;
             }
-            FirebaseAnalytics.LogEvent("mission_complete",
-                new Parameter("mission_id", missionId),
-                new Parameter("reward_coins", rewardCoins));
-            Crashlytics.Log("Mission complete: " + missionId);
+            Crashlytics.Log("Mission complete: " + missionId + " (+" + rewardCoins + " coins)");
         }
 
         public static void LogInterstitialShown()
@@ -137,7 +142,7 @@ namespace AKSpeedRacing
             {
                 return;
             }
-            FirebaseAnalytics.LogEvent("interstitial_shown");
+            Crashlytics.Log("Interstitial shown.");
         }
 
         public static void LogRewardedEarned(int coins)
@@ -146,7 +151,7 @@ namespace AKSpeedRacing
             {
                 return;
             }
-            FirebaseAnalytics.LogEvent("rewarded_earned", new Parameter("coins", coins));
+            Crashlytics.Log("Rewarded earned: " + coins + " coins.");
         }
     }
 }
