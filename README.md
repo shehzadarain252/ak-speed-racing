@@ -65,8 +65,7 @@ Firebase initialises successfully.
 reports itself unavailable, `FirebaseManager` logs a warning, and
 Analytics + Crashlytics simply stay off. Gameplay and ads are unaffected.
 
-To finish the setup (needs the FINAL package name — the project still
-uses the placeholder `com.example.akspeedracing`, see below):
+To finish the setup (package name is final: `com.akspeedracing.app`):
 
 1. Create a Firebase project at https://console.firebase.google.com
    (enable Google Analytics when asked — Crashlytics works best with it).
@@ -93,7 +92,7 @@ Edit **`Assets/StreamingAssets/game_config.json`** (or the same fields in
 | `liveInterstitialAdUnitId` | Your interstitial ad unit ID |
 | `liveRewardedAdUnitId` | Your rewarded ad unit ID |
 | `useLiveAdIds` | Set to `true` only after entering the live IDs above |
-| `packageName` | Your package name — **PLACEHOLDER `com.example.akspeedracing` — MUST CHANGE** (also in `ProjectSettings/ProjectSettings.asset`, field `applicationIdentifier.Android`) |
+| `packageName` | `com.akspeedracing.app` (also in `ProjectSettings/ProjectSettings.asset`, field `applicationIdentifier.Android`) |
 | `developerName`, `developerEmail`, `supportEmail` | Your developer identity — empty placeholders |
 | `websiteUrl`, `privacyPolicyUrl` | Your website / published privacy policy URL — empty placeholders |
 

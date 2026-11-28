@@ -15,8 +15,8 @@ PlayerSettings:
   useOnDemandResources: 0
   accelerometerFrequency: 60
   applicationIdentifier:
-    Android: com.example.akspeedracing
-    Standalone: com.example.akspeedracing
+    Android: com.akspeedracing.app
+    Standalone: com.akspeedracing.app
   buildNumber:
     Android: 1
   AndroidBundleVersionCode: 1

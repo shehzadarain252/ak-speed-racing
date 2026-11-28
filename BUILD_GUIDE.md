@@ -35,10 +35,9 @@ UPM). Before the first build with Firebase:
 
 1. Create a Firebase project at https://console.firebase.google.com
    (enable Google Analytics).
-2. Register the Android app using the FINAL package name — the project
-   still has the placeholder `com.example.akspeedracing`; change it
-   first (see README.md), because the package name in
-   `google-services.json` must match the app exactly.
+2. Register the Android app with package name `com.akspeedracing.app`,
+   because the package name in `google-services.json` must match the app
+   exactly.
 3. Download `google-services.json` and put it in `Assets/` (the Unity
    project's Assets folder, not a subfolder).
 4. The build workflow picks it up automatically — nothing else to

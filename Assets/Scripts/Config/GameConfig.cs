@@ -35,7 +35,8 @@ namespace AKSpeedRacing
 
         // Publisher / store identity — PLACEHOLDERS. MUST be replaced
         // manually by the user. Do not ship with these values.
-        public string packageName = "com.example.akspeedracing"; // PLACEHOLDER — MUST CHANGE
+        // (packageName is final — chosen 2026-11-28; the user delegated it.)
+        public string packageName = "com.akspeedracing.app";
         public string developerName = ""; // PLACEHOLDER — enter your developer name
         public string developerEmail = ""; // PLACEHOLDER — enter your support email
         public string websiteUrl = ""; // PLACEHOLDER — enter your website

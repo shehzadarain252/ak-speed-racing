@@ -187,7 +187,7 @@ test_ids = {
     "ca-app-pub-3940256099942544/1033173712",
     "ca-app-pub-3940256099942544/5224354917",
 }
-placeholder_package = "com.example.akspeedracing"
+final_package = "com.akspeedracing.app"  # Chosen 2026-11-28; the user delegated the choice.
 
 violations = []
 for root, _dirs, files in os.walk(PROJECT_ROOT):
@@ -219,12 +219,12 @@ for root, _dirs, files in os.walk(PROJECT_ROOT):
                 violations.append("%s: URL %s" % (rel, url))
         for m in re.finditer(r"com\.[a-z0-9]+\.[a-z0-9.]+", text):
             pkg = m.group(0)
-            if pkg not in (placeholder_package, "com.google.ads.mobile",
-                           "com.unity.modules", "com.example.akspeedracing"):
+            if pkg not in (final_package, "com.google.ads.mobile",
+                           "com.unity.modules"):
                 if not pkg.startswith("com.google.") and not pkg.startswith("com.unity."):
                     violations.append("%s: package name %s" % (rel, pkg))
 check("No invented live IDs / emails / URLs / package names",
-      not violations, "; ".join(violations) if violations else "only test IDs + labelled placeholders")
+      not violations, "; ".join(violations) if violations else "only test IDs + the final package name")
 
 # --- 6. Tree + line counts -------------------------------------------------
 print("\nFile tree (line counts):")

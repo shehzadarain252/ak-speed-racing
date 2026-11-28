@@ -46,10 +46,10 @@
   file using `UnityEditor`, and it lives in `Assets/Scripts/Editor/`.
 - **No audio files.** `AudioManager` is a stub: sources exist, all play
   methods are no-ops with TODOs.
-- **Placeholders, not inventions.** Package name is
-  `com.example.akspeedracing` labelled PLACEHOLDER — MUST CHANGE everywhere
-  it appears. Developer name/email, website, privacy policy URL and all
-  live AdMob IDs are empty strings. Only Google's public test IDs are used.
+- **Placeholders, not inventions.** Package name is final:
+  `com.akspeedracing.app`. Developer name/email, website, privacy policy
+  URL and all live AdMob IDs are empty strings. Only Google's public test
+  IDs are used.
 
 ## What was verified in-sandbox (Tools/verify_project.py)
 
