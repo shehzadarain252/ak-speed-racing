@@ -28,6 +28,11 @@ namespace AKSpeedRacing
         public string liveInterstitialAdUnitId = "";
         public string liveRewardedAdUnitId = "";
 
+        // Ad formats — user decision 2026-11-28: NO banner ads.
+        // Only interstitial + rewarded ads are used. Set to true only if
+        // the user later asks for banner ads back.
+        public bool enableBannerAds = false;
+
         // Publisher / store identity — PLACEHOLDERS. MUST be replaced
         // manually by the user. Do not ship with these values.
         public string packageName = "com.example.akspeedracing"; // PLACEHOLDER — MUST CHANGE
@@ -118,7 +123,7 @@ namespace AKSpeedRacing
 
         public static bool UsingLiveAds
         {
-            get { return Data.useLiveAdIds && !string.IsNullOrEmpty(Data.liveBannerAdUnitId); }
+            get { return Data.useLiveAdIds && (!string.IsNullOrEmpty(Data.liveInterstitialAdUnitId) || !string.IsNullOrEmpty(Data.liveRewardedAdUnitId)); }
         }
     }
 }

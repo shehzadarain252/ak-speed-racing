@@ -6,8 +6,9 @@ target API 35 is supported).
 
 **What it is:** endless 3D racing + 20 missions, 6 selectable cars, garage
 with upgrades, traffic, obstacles, coins, nitro, daily rewards,
-13 achievements, auto-save, offline play, AdMob (banner / interstitial /
-rewarded) with UMP consent, privacy + settings screens. **No audio in the
+13 achievements, auto-save, offline play, AdMob (interstitial /
+rewarded — NO banner ads, user decision 2026-11-28) with UMP consent,
+privacy + settings screens. **No audio in the
 first build** — the audio architecture is ready for clips later.
 
 ## Open the project
@@ -53,7 +54,7 @@ Edit **`Assets/StreamingAssets/game_config.json`** (or the same fields in
 | Field | What to enter |
 |---|---|
 | `liveAdmobAppId` | Your AdMob App ID (also set it in the AdMob plugin settings: `Assets > Google Mobile Ads > Settings`) |
-| `liveBannerAdUnitId` | Your banner ad unit ID |
+| `liveBannerAdUnitId` | Your banner ad unit ID — unused while banner ads are off (`enableBannerAds: false`) |
 | `liveInterstitialAdUnitId` | Your interstitial ad unit ID |
 | `liveRewardedAdUnitId` | Your rewarded ad unit ID |
 | `useLiveAdIds` | Set to `true` only after entering the live IDs above |
@@ -63,10 +64,11 @@ Edit **`Assets/StreamingAssets/game_config.json`** (or the same fields in
 
 Until `useLiveAdIds` is `true` and the live fields are filled, the game
 uses only Google's public test IDs:
-banner `ca-app-pub-3940256099942544/6300978111`,
 interstitial `ca-app-pub-3940256099942544/1033173712`,
 rewarded `ca-app-pub-3940256099942544/5224354917`,
 test App ID `ca-app-pub-3940256099942544~3347511713`.
+(Banner test ID `ca-app-pub-3940256099942544/6300978111` is unused —
+banner ads are off.)
 
 ## Build an APK / AAB
 
@@ -107,9 +109,9 @@ produced in a plain sandbox — Unity Editor is not installed here, and
   with wet-road gloss.
 - **Effects:** particles in code (smoke, sparks, confetti, coin bursts),
   camera shake, nitro FOV kick — no post-processing packages.
-- **Ads:** `AdManager` (UMP consent → MobileAds init → banner bottom,
-  interstitial only at natural breaks with cooldown, rewarded only via the
-  official reward callback). Nothing is shown unless loaded.
+- **Ads:** `AdManager` (UMP consent → MobileAds init → interstitial
+  only at natural breaks with cooldown, rewarded only via the official
+  reward callback; banner ads disabled). Nothing is shown unless loaded.
 - **Save:** JSON in `Application.persistentDataPath/save.json`, auto-saved
   on every change.
 - **Regenerate scenes:** `python3 Tools/generate_scenes.py` (deterministic

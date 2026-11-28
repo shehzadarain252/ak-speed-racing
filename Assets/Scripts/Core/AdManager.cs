@@ -11,7 +11,9 @@ namespace AKSpeedRacing
     /// consent SDK (GoogleMobileAds.Ump).
     ///
     /// Policy rules enforced here:
-    ///  - Banner is anchored at the bottom, never over gameplay controls.
+    ///  - NO banner ads (user decision 2026-11-28). Banner code is kept
+    ///    behind the enableBannerAds config flag and is OFF by default, so
+    ///    no banner is ever created, loaded or shown.
     ///  - Interstitials only at natural breaks, never during gameplay or
     ///    at launch, with a cooldown between shows.
     ///  - Rewarded ads are opt-in; coins are granted ONLY inside the
@@ -96,7 +98,10 @@ namespace AKSpeedRacing
                 isInitialized = true;
                 isInitializing = false;
                 Debug.Log("[AdManager] MobileAds initialised. Live ids: " + GameConfig.UsingLiveAds);
-                LoadBanner();
+                if (GameConfig.Data.enableBannerAds)
+                {
+                    LoadBanner();
+                }
                 LoadInterstitial();
                 LoadRewarded();
             });
@@ -125,6 +130,10 @@ namespace AKSpeedRacing
 
         public void LoadBanner()
         {
+            if (!GameConfig.Data.enableBannerAds)
+            {
+                return; // Banner ads are disabled by user decision (2026-11-28).
+            }
             if (!isInitialized) return;
             DestroyBanner();
 
@@ -139,6 +148,10 @@ namespace AKSpeedRacing
 
         public void ShowBanner()
         {
+            if (!GameConfig.Data.enableBannerAds)
+            {
+                return; // Banner ads are disabled by user decision (2026-11-28).
+            }
             if (bannerView != null)
             {
                 bannerView.Show();
