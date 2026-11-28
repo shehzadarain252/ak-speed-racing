@@ -18,12 +18,11 @@ android {
     }
 
     defaultConfig {
-        // minSdkVersion HARDCODED to 24: Firebase Analytics 24.0.0 requires
-        // API 24+. The hand-written minimal ProjectSettings.asset is not
-        // applying androidMinSdkVersion (generated manifest kept coming out
-        // at 23, breaking the manifest merger). This forces 24 at the
-        // Gradle level, which overrides the manifest's uses-sdk.
-        minSdkVersion 24
+        // minSdkVersion HARDCODED to 23: matches PlayerSettings (the hand-written
+        // minimal ProjectSettings.asset does not apply androidMinSdkVersion).
+        // Firebase 13.0.0 (Analytics 23.0.0, Crashlytics 19.0.0) needs only 21,
+        // so 23 satisfies every library and the launcher stays at 23 too.
+        minSdkVersion 23
         targetSdkVersion **TARGETSDKVERSION**
         ndk {
             abiFilters **ABIFILTERS**
