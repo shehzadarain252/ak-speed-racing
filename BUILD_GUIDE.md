@@ -14,8 +14,8 @@ including `.github/workflows/`, `Packages/manifest.json` and
 
 ## 1. One-time Unity license activation (Personal, free)
 
-1. In GitHub, go to **Actions > Get Unity license activation file >
-   Run workflow**.
+1. In GitHub, go to **Actions > Generate Unity manual activation file
+   (.alf) > Run workflow**.
 2. Download the `Manual Activation File` artifact (a `.alf` file).
 3. Upload it at https://license.unity3d.com/manual — Unity returns a
    `.ulf` license file.

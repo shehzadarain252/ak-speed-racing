@@ -1,0 +1,42 @@
+# AK Speed Racing — Generate Unity manual activation file (.alf)
+#
+# The old game-ci/unity-request-activation-file action is DEAD
+# (2026-11-28: "This action is no longer supported"), so this workflow
+# downloads the Unity Editor itself and asks it for the .alf directly:
+#   Unity -batchmode -nographics -createManualActivationFile
+# Upload the resulting .alf at https://license.unity3d.com/manual with
+# your Unity ID to receive the .ulf licence file, then save the .ulf
+# contents as the GitHub secret UNITY_LICENSE (plus UNITY_EMAIL and
+# UNITY_PASSWORD). See BUILD_GUIDE.md for the full step-by-step.
+
+name: Generate Unity manual activation file (.alf)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generateAlf:
+    name: Generate .alf
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Unity Editor 2022.3.62f1 (Linux)
+        run: |
+          mkdir -p ~/unity
+          curl -sL "https://download.unity3d.com/download_unity/4af31df58517/LinuxEditorInstaller/Unity-2022.3.62f1.tar.xz" | tar -xJ -C ~/unity
+          ls ~/unity/Editor/Unity
+
+      - name: Generate manual activation file
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          ~/unity/Editor/Unity -batchmode -nographics -createManualActivationFile -logFile alf.log || true
+          echo "--- alf.log (last 30 lines) ---"
+          tail -30 alf.log || true
+          echo "--- .alf files ---"
+          ls -la *.alf
+
+      - name: Upload .alf as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Manual Activation File
+          path: "*.alf"
+          if-no-files-found: error
