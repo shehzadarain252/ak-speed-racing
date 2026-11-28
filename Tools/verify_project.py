@@ -208,7 +208,11 @@ for root, _dirs, files in os.walk(PROJECT_ROOT):
         for m in re.finditer(r"https?://[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s\"')]*", text):
             url = m.group(0)
             allowed = ("package.openupm.com" in url
+                       or "packages.google.com" in url
+                       or "firebase.google.com" in url
+                       or "console.firebase.google.com" in url
                        or "github.com/googleads/googleads-mobile-unity" in url
+                       or "github.com/firebase/firebase-unity-sdk" in url
                        or "github.com/game-ci/" in url
                        or "license.unity3d.com" in url)
             if not allowed:

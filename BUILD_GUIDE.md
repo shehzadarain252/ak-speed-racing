@@ -28,14 +28,34 @@ including `.github/workflows/`, `Packages/manifest.json` and
 This is needed once per Unity version. The build workflow returns the
 license after every run, so the Personal activation limit is not used up.
 
-## 2. Build the test APK
+## 2. Firebase setup (Analytics + Crashlytics)
+
+The code is already in the project (`FirebaseManager`, SDK 14.2.0 via
+UPM). Before the first build with Firebase:
+
+1. Create a Firebase project at https://console.firebase.google.com
+   (enable Google Analytics).
+2. Register the Android app using the FINAL package name — the project
+   still has the placeholder `com.example.akspeedracing`; change it
+   first (see README.md), because the package name in
+   `google-services.json` must match the app exactly.
+3. Download `google-services.json` and put it in `Assets/` (the Unity
+   project's Assets folder, not a subfolder).
+4. The build workflow picks it up automatically — nothing else to
+   configure.
+
+Without `google-services.json` the game still runs (Firebase stays off),
+but add the file before running the build workflow: the Firebase
+Android build step expects it.
+
+## 3. Build the test APK
 
 **Actions > Build Android (APK + AAB) > Run workflow.**
 The `build-apk` job builds an **unsigned test APK** and uploads it as the
 `AKSpeedRacing-APK` artifact. Download it from the workflow run and
 install it on an Android device to test.
 
-## 3. Signed AAB (release, optional)
+## 4. Signed AAB (release, optional)
 
 For the signed AAB job you need an Android keystore. Create one once
 (in Android Studio, or with `keytool`), then add these repository
@@ -52,7 +72,7 @@ signed `AKSpeedRacing-AAB` artifact. **Keep the keystore file and its
 passwords safe — losing them means you can never update the same Play
 Store listing.**
 
-## 4. Before a release build
+## 5. Before a release build
 
 - Enter your real package name, live AdMob IDs, developer details and
   privacy policy URL in `Assets/StreamingAssets/game_config.json`

@@ -8,8 +8,10 @@ target API 35 is supported).
 with upgrades, traffic, obstacles, coins, nitro, daily rewards,
 13 achievements, auto-save, offline play, AdMob (interstitial /
 rewarded — NO banner ads, user decision 2026-11-28) with UMP consent,
-privacy + settings screens. **No audio in the
-first build** — the audio architecture is ready for clips later.
+privacy + settings screens. Firebase Analytics + Crashlytics are wired
+in (see below); they stay off until `google-services.json` is added.
+**No audio in the first build** — the audio architecture is ready for
+clips later.
 
 ## Open the project
 
@@ -45,6 +47,39 @@ it via `Assets > Import Package > Custom Package`, then remove the
 
 The game ships with **Google's official test ad units only**. Live ads are
 never used until you enter your own IDs.
+
+## Firebase setup (Analytics + Crashlytics, SDK 14.2.0)
+
+`Packages/manifest.json` already contains the Firebase Unity SDK
+(`com.google.firebase.app`, `.analytics`, `.crashlytics`, all 14.2.0)
+from Google's UPM registry (`https://packages.google.com`). Unity
+resolves it automatically on first open (internet required once).
+
+`FirebaseManager` (`Assets/Scripts/Core/FirebaseManager.cs`) initialises
+Firebase at startup, next to the ads. It logs `game_start`,
+`mission_complete`, `interstitial_shown` and `rewarded_earned`, sets the
+`selected_car` user property, and enables Crashlytics — **only after**
+Firebase initialises successfully.
+
+**Without `google-services.json` the game still runs fine:** Firebase
+reports itself unavailable, `FirebaseManager` logs a warning, and
+Analytics + Crashlytics simply stay off. Gameplay and ads are unaffected.
+
+To finish the setup (needs the FINAL package name — the project still
+uses the placeholder `com.example.akspeedracing`, see below):
+
+1. Create a Firebase project at https://console.firebase.google.com
+   (enable Google Analytics when asked — Crashlytics works best with it).
+2. Register the Android app with the final package name, then download
+   `google-services.json` and drop it in `Assets/`.
+3. Reopen the project in Unity and build — see `BUILD_GUIDE.md`.
+
+**Fallback:** if the UPM registry is unavailable, download the
+`.unitypackage` files from
+https://github.com/firebase/firebase-unity-sdk/releases and import
+`FirebaseApp`, `FirebaseAnalytics` and `FirebaseCrashlytics` via
+`Assets > Import Package > Custom Package`, then remove the three
+`com.google.firebase.*` lines from `Packages/manifest.json`.
 
 ## Configure your own IDs (manual — nothing is invented)
 

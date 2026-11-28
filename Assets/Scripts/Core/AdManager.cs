@@ -231,6 +231,7 @@ namespace AKSpeedRacing
             }
             lastInterstitialTime = Time.realtimeSinceStartup;
             interstitialAd.Show();
+            FirebaseManager.LogInterstitialShown();
             return true;
         }
 
@@ -292,6 +293,7 @@ namespace AKSpeedRacing
                     amount = GameConfig.Data.rewardedAdCoinReward;
                 }
                 Debug.Log("[AdManager] Reward earned: " + amount + " coins.");
+                FirebaseManager.LogRewardedEarned(amount);
                 if (pendingRewardCallback != null)
                 {
                     pendingRewardCallback.Invoke(amount);

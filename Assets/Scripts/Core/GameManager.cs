@@ -49,6 +49,10 @@ namespace AKSpeedRacing
             SaveManager.Instance.Load();
             GameConfig.Load();
             AdManager.Instance.InitializeAds();
+            if (FirebaseManager.Instance != null)
+            {
+                FirebaseManager.Instance.InitializeFirebase();
+            }
             UIManager.Instance.BuildAllScreens();
             UIManager.Instance.ShowScreen(ScreenType.Splash);
             CurrentState = GameState.Splash;

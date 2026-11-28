@@ -139,6 +139,7 @@ namespace AKSpeedRacing
             {
                 SaveManager.Instance.CompleteMission(mission.id);
                 SaveManager.Instance.AddCoins(mission.rewardCoins);
+                FirebaseManager.LogMissionComplete(mission.id, mission.rewardCoins);
                 UIManager.Instance.ShowToast("Mission complete! +" + mission.rewardCoins + " coins.");
             }
         }

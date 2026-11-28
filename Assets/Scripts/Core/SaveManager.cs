@@ -185,6 +185,7 @@ namespace AKSpeedRacing
             {
                 Data.selectedCarId = carId;
                 Save();
+                FirebaseManager.SetSelectedCarProperty();
             }
         }
 

@@ -413,6 +413,7 @@ def main():
                     script_rel("Core", "GameManager.cs"),
                     script_rel("Core", "SaveManager.cs"),
                     script_rel("Core", "AdManager.cs"),
+                    script_rel("Core", "FirebaseManager.cs"),
                     script_rel("Core", "UIManager.cs"),
                     script_rel("Core", "AudioManager.cs"),
                     script_rel("Core", "InputManager.cs"),

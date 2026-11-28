@@ -10,6 +10,7 @@
     "Assets/Scripts/Config/MissionData.cs": "8892caa45c46926b8895ba4097645b14",
     "Assets/Scripts/Core/AdManager.cs": "8a275a0b71a6ffe3e1e8b7f6e26f69ad",
     "Assets/Scripts/Core/AudioManager.cs": "ea7f4d47dafe0ad0b75aed4d51a61410",
+    "Assets/Scripts/Core/FirebaseManager.cs": "44291033f60dfc498432ae17fab733c3",
     "Assets/Scripts/Core/GameManager.cs": "70f7ca52f435697224137138274d9ec7",
     "Assets/Scripts/Core/InputManager.cs": "4a64807fe884dd664114fa368cce0f75",
     "Assets/Scripts/Core/SaveManager.cs": "ff84e4aea6a0638d7e745496fc7aa042",
