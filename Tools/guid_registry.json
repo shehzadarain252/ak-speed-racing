@@ -1,0 +1,35 @@
+{
+  "scenes": {
+    "Assets/Scenes/MainMenu.unity": "4c6dc3ac097dba08bc21b8cf9deafb2f",
+    "Assets/Scenes/Race.unity": "9f48cf6fa06deca97c7bd06494b4252d"
+  },
+  "scripts": {
+    "Assets/Scripts/Config/AchievementData.cs": "9116e353cb46bc894793930e62f69fbb",
+    "Assets/Scripts/Config/CarData.cs": "6ac8e62b324b6bdd6766c527a80c3824",
+    "Assets/Scripts/Config/GameConfig.cs": "3e5d373f5aa6123684c944ff38f01f40",
+    "Assets/Scripts/Config/MissionData.cs": "8892caa45c46926b8895ba4097645b14",
+    "Assets/Scripts/Core/AdManager.cs": "8a275a0b71a6ffe3e1e8b7f6e26f69ad",
+    "Assets/Scripts/Core/AudioManager.cs": "ea7f4d47dafe0ad0b75aed4d51a61410",
+    "Assets/Scripts/Core/GameManager.cs": "70f7ca52f435697224137138274d9ec7",
+    "Assets/Scripts/Core/InputManager.cs": "4a64807fe884dd664114fa368cce0f75",
+    "Assets/Scripts/Core/SaveManager.cs": "ff84e4aea6a0638d7e745496fc7aa042",
+    "Assets/Scripts/Core/UIManager.cs": "67f62b0d9700cd55bbf58b350169c1f5",
+    "Assets/Scripts/Data/GameData.cs": "d3f1179e0a41a9d1e1247c060b908a4e",
+    "Assets/Scripts/Editor/BuildScript.cs": "74fd2dc7bff41d0ab8862ce61706b065",
+    "Assets/Scripts/Gameplay/CameraController.cs": "4a4249a66f11932da1072649a89e497f",
+    "Assets/Scripts/Gameplay/CarController.cs": "66cdf32f46375e8ccae9f77293825398",
+    "Assets/Scripts/Gameplay/CarModelBuilder.cs": "2f6f98c1515eab115eaf22ebac67189f",
+    "Assets/Scripts/Gameplay/Coin.cs": "f5e84440a7d49deb15443d9687a4cb3d",
+    "Assets/Scripts/Gameplay/CoinManager.cs": "31842224c1eb25944131731118b3bc24",
+    "Assets/Scripts/Gameplay/EffectsManager.cs": "3c191eee4a5b0f13666d88f2c7bfabdd",
+    "Assets/Scripts/Gameplay/ObstacleManager.cs": "d3bc5fb9b77ae9ae3d94596eb075d0db",
+    "Assets/Scripts/Gameplay/RaceManager.cs": "f5b5cf2f1b7b2fbbf0b94739bf94406a",
+    "Assets/Scripts/Gameplay/TrackGenerator.cs": "ee83ce0c77cd8cca5d3869811305b84e",
+    "Assets/Scripts/Gameplay/TrafficCar.cs": "e13a6d164fe30e6174b82f5d77ac5e02",
+    "Assets/Scripts/Gameplay/TrafficManager.cs": "1b45a9657dcb8cfdd7261f220ddb1800",
+    "Assets/Scripts/Progression/AchievementManager.cs": "89ae49066e2103caf2a87a8563af8cc6",
+    "Assets/Scripts/Progression/DailyRewardManager.cs": "c902d61ce304a4f7a5700e8f37ab4597",
+    "Assets/Scripts/Progression/GarageManager.cs": "f3843a88d4f9a8a791ee209eee3e4b44",
+    "Assets/Scripts/Progression/MissionManager.cs": "490ca5ed3176397527079351b97246c5"
+  }
+}

@@ -1,0 +1,23 @@
+# Unity / Android / build output
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+*.apk
+*.aab
+*.unitypackage
+
+# Visual Studio / Rider
+.vs/
+*.user
+*.suo
+*.userprefs
+*.sln
+*.csproj
+
+# OS
+.DS_Store
+Thumbs.db
