@@ -2,13 +2,19 @@
 #
 # What it does:
 #   1. Checks out the project, restores the cached Unity Library folder.
-#   2. Activates the Unity Personal license ONLINE by running the Unity
-#      editor CLI (-username/-password) in the unityci/editor -3 Docker
-#      image (game-ci/unity-activate@v2 cannot run: it hardcodes the
-#      "-1" image, which does not exist for Unity 2022.3.62f1, and it
-#      has no email/password-only Personal path; the builder itself
-#      only accepts a UNITY_LICENSE file or a UNITY_SERIAL).
-#      The license file is handed to the builder via UNITY_LICENSE.
+#   2. Activates the Unity Personal seat ONLINE with game-ci/unity-activate@v3
+#      (game-ci CLI, built for the new seat-based licensing). Run 46154683249
+#      proved it works: "Activation processed successfully" + the seat is
+#      now activated. NOTE: seat-based licensing writes a
+#      UnityEntitlementLicense.xml, NOT a .ulf file — there is no
+#      UNITY_LICENSE to hand over; the CLI-based builder below shares the
+#      same licensing state, so the build step runs with skipActivation.
+#      (Older paths that do NOT work for this account: unity-activate@v2
+#      hardcodes the "-1" Docker image which does not exist for
+#      2022.3.62f1 and has no email/password-only Personal path; the
+#      batchmode editor gets 0 entitlements while the seat is
+#      "Not activated"; the GUI editor under xvfb hangs on a dialog;
+#      manual .ulf activation is refused for Personal licences.)
 #   3. Builds an unsigned test APK. (The signed AAB job was removed on
 #      2026-11-28: GitHub rejects `secrets` in a job `if:`, which broke
 #      every dispatch; the AAB job comes back once the keystore secrets
@@ -70,34 +76,17 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
 
-      - name: Hand license to builder
-        # The v3 activator runs on the runner (not in Docker), so copy any
-        # license file it created into the shared home and pass it to the
-        # builder via UNITY_LICENSE.
-        run: |
-          mkdir -p "$RUNNER_TEMP/_github_home/.local/share/unity3d/Unity"
-          for f in "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf" "$RUNNER_TEMP/_github_home/.local/share/unity3d/Unity/Unity_lic.ulf"; do
-            if [ -f "$f" ]; then
-              echo "Found license file: $f"
-              cp "$f" "$RUNNER_TEMP/_github_home/.local/share/unity3d/Unity/Unity_lic.ulf"
-              { echo "UNITY_LICENSE<<UNITY_LICENSE_EOF"; cat "$f"; echo "UNITY_LICENSE_EOF"; } >> "$GITHUB_ENV"
-              exit 0
-            fi
-          done
-          echo "ERROR: No license file created by activation."
-          exit 1
-
       - name: Build APK
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ env.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        # CLI-based builder (v6) shares the v3 activator's licensing state,
+        # so no UNITY_LICENSE is needed. skipActivation: the seat was
+        # already activated by the step above.
+        uses: game-ci/unity-builder@v6
         with:
           unityVersion: ${{ env.UNITY_VERSION }}
           targetPlatform: Android
           androidVersionCode: 1
           buildName: AKSpeedRacing
+          skipActivation: true
           # No keystore here on purpose: first builds are unsigned test builds.
           # The signed AAB job below handles the release artifact.
 
