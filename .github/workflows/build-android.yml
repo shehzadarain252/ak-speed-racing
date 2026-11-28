@@ -101,6 +101,19 @@ jobs:
         # CLI-based builder (v6) shares the v3 activator's licensing state,
         # so no UNITY_LICENSE is needed. skipActivation: the seat was
         # already activated by the step above.
+        # continue-on-error: game-ci's validateBuild reports failure even
+        # when Unity's build SUCCEEDS. Run 46181285045 proved it: Unity
+        # logged "Build Finished, Result: Success" and "[BuildScript] Build
+        # succeeded: .../build/Android/AKSpeedRacing.apk (153394506 bytes)",
+        # the APK exists at build/Android/, yet game-ci failed the step
+        # with exit code 1 at validateBuild. The log's only "errors" are
+        # harmless editor-only noise (the Firebase Editor DLLs failing to
+        # load UnityEditor.iOS.Extensions.Xcode on the Linux editor, and
+        # the debugger-agent shutdown message) — none of them affect the
+        # Android build. So the REAL success criterion is the APK file
+        # itself, checked by the next step. Do not remove this flag
+        # without fixing game-ci's validation.
+        continue-on-error: true
         uses: game-ci/unity-builder@v6
         with:
           unityVersion: ${{ env.UNITY_VERSION }}
@@ -121,6 +134,20 @@ jobs:
           useHostNetwork: true
           # No keystore here on purpose: first builds are unsigned test builds.
           # The signed AAB job below handles the release artifact.
+
+      - name: Verify APK exists
+        # The real success criterion (game-ci's validateBuild is a false
+        # negative — see the note on the Build APK step). Fail the job
+        # here if the APK was not actually produced.
+        run: |
+          if [ -f build/Android/AKSpeedRacing.apk ]; then
+            echo "APK found: build/Android/AKSpeedRacing.apk"
+            ls -l build/Android/AKSpeedRacing.apk
+          else
+            echo "ERROR: APK not found at build/Android/AKSpeedRacing.apk"
+            ls -R build || true
+            exit 1
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
