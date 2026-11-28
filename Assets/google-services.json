@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1061260615930",
+    "project_id": "ak-speed-racing",
+    "storage_bucket": "ak-speed-racing.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1061260615930:android:d4e7c73d4b911442eb2943",
+        "android_client_info": {
+          "package_name": "com.akspeedracing.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA52lV_4KIvgWHa5R8MD1b6q9lXHY_uD5c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
