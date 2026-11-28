@@ -1,0 +1,11 @@
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.UIModule.dll
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.PhysicsModule.dll
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.AudioModule.dll
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.ParticleSystemModule.dll
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.UIElementsModule.dll
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.IMGUIModule.dll
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.AnimationModule.dll
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.AIModule.dll
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestModule.dll
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.VideoModule.dll
+-r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.UI.dll
