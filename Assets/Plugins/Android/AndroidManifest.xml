@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Complete launcher manifest: Unity only uses a custom AndroidManifest.xml
+     as the launcher manifest when it contains the UnityPlayerActivity.
+     Without the activity Unity falls back to its generated manifest (minSdk
+     23), which breaks the merger against the unityLibrary's 24. This manifest
+     sets minSdk 24, carries the AdMob APPLICATION_ID, and declares the
+     UnityPlayerActivity so Unity adopts it. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.akspeedracing.app">
-    <!-- minSdk 24: Firebase Analytics 24.0.0 requires API 24+. The generated
-         launcher manifest was coming out at 23 (the hand-written minimal
-         ProjectSettings.asset is not applying androidMinSdkVersion), which
-         broke the manifest merger. The merger takes the highest minSdk, so
-         this forces 24. -->
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
-    <application android:allowBackup="true">
+    <application android:allowBackup="true" android:isGame="true">
+        <activity android:name="com.unity3d.player.UnityPlayerActivity"
+            android:screenOrientation="sensorLandscape"
+            android:launchMode="singleTask"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
+            android:hardwareAccelerated="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
+        </activity>
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-4510714397469784~3085808158" />
