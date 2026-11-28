@@ -2,17 +2,19 @@
 #
 # What it does:
 #   1. Checks out the project, restores the cached Unity Library folder.
-#   2. Activates the Unity Personal license from the UNITY_LICENSE secret
-#      (see activation.yml + BUILD_GUIDE.md — one-time manual step first).
+#   2. Activates the Unity Personal license ONLINE from UNITY_EMAIL +
+#      UNITY_PASSWORD (manual .ulf activation no longer works for Personal
+#      licences — Unity removed it; UNITY_LICENSE may be left empty).
 #   3. Builds an unsigned test APK (always) and a signed AAB (only when
 #      the Android keystore secrets exist).
 #   4. Uploads both as downloadable workflow artifacts.
 #   5. Returns the license so the Personal activation limit is not used up.
 #
 # Required GitHub secrets (Repository Settings > Secrets and variables > Actions):
-#   UNITY_LICENSE             Contents of the .ulf license file (from activation.yml flow)
-#   UNITY_EMAIL               Unity ID email (only needed for Pro/serial flow; harmless for Personal)
-#   UNITY_PASSWORD            Unity ID password (same as above)
+#   UNITY_LICENSE             Contents of a .ulf license file, if one exists (optional;
+#                               manual .ulf activation no longer works for Personal licences)
+#   UNITY_EMAIL               Unity ID email — required for online Personal licence activation
+#   UNITY_PASSWORD            Unity ID password — required for online Personal licence activation
 # Optional (for the signed AAB job):
 #   ANDROID_KEYSTORE_BASE64   Base64 of your .keystore file (see BUILD_GUIDE.md)
 #   ANDROID_KEYSTORE_PASS     Keystore password
