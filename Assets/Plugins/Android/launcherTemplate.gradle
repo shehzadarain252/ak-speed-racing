@@ -11,7 +11,11 @@ dependencies {
 }
 
 android {
-    namespace "com.unity3d.player"
+    // Launcher namespace MUST be the app package, NOT com.unity3d.player:
+    // both modules used com.unity3d.player, so BuildConfig was generated
+    // twice in the same package and dex merging failed ("Type
+    // com.unity3d.player.BuildConfig is defined multiple times").
+    namespace "com.akspeedracing.app"
     compileSdkVersion 35
     buildToolsVersion '34.0.0'
 
