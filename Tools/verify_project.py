@@ -179,13 +179,20 @@ check("JSON files parse", json_ok, "; ".join(json_detail) if json_detail else "m
 
 # --- 5. No invented identifiers -------------------------------------------
 # Allowed: Google's public TEST ids, the labelled placeholder package name,
-# and empty live-id fields. Everything else that looks like a live AdMob id,
-# a real email, or a real URL is a failure.
+# and the VERIFIED live AdMob ids below (created in Asad's AdMob console
+# 2026-11-28 and re-verified in App settings + the Ad units list).
+# Everything else that looks like a live AdMob id, a real email, or a real
+# URL is a failure.
 test_ids = {
     "ca-app-pub-3940256099942544~3347511713",
     "ca-app-pub-3940256099942544/6300978111",
     "ca-app-pub-3940256099942544/1033173712",
     "ca-app-pub-3940256099942544/5224354917",
+}
+live_ids = {
+    "ca-app-pub-4510714397469784~3085808158",
+    "ca-app-pub-4510714397469784/8371738512",
+    "ca-app-pub-4510714397469784/2950076785",
 }
 final_package = "com.akspeedracing.app"  # Chosen 2026-11-28; the user delegated the choice.
 
@@ -201,7 +208,7 @@ for root, _dirs, files in os.walk(PROJECT_ROOT):
             text = f.read()
         rel = os.path.relpath(path, PROJECT_ROOT)
         for m in re.finditer(r"ca-app-pub-\d+[/~]\d+", text):
-            if m.group(0) not in test_ids:
+            if m.group(0) not in test_ids and m.group(0) not in live_ids:
                 violations.append("%s: live-looking AdMob id %s" % (rel, m.group(0)))
         for m in re.finditer(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text):
             violations.append("%s: email address %s" % (rel, m.group(0)))
