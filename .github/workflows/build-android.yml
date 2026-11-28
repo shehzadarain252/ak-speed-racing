@@ -50,6 +50,18 @@ jobs:
   build-apk:
     name: Build unsigned test APK
     runs-on: ubuntu-latest
+    env:
+      # JAVA_TOOL_OPTIONS is picked up by every JVM the job launches, including
+      # the Gradle daemon Unity spawns. Unity hardcodes
+      # -Dorg.gradle.jvmargs=-Xmx4096m on its Gradle command line, which
+      # overrides org.gradle.jvmargs in gradleTemplate.properties — so the
+      # -Xss8m there never reaches the daemon. The daemon's default thread
+      # stack (~512KB) overflows while D8 dexes the Firebase / Play Services
+      # graph (java.lang.StackOverflowError + 'ERROR:D8:
+      # com.android.tools.r8.kotlin.H' at :launcher:mergeExtDexRelease).
+      # -Xss8m gives D8 room to finish. (Unity's editor is native C++, so
+      # this does not affect it.)
+      JAVA_TOOL_OPTIONS: "-Xss8m"
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
