@@ -77,7 +77,7 @@ jobs:
           # cache key: the manifest merger reads minSdk from the generated
           # launcher manifest, and a stale cached Library/Bee kept the old
           # minSdk 23 even after the custom manifest forced 24.
-          key: Library-Android-v2-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt', 'ProjectSettings/ProjectSettings.asset', 'Assets/Plugins/Android/AndroidManifest.xml', 'Assets/Plugins/Android/mainTemplate.gradle', 'Assets/Plugins/Android/gradleTemplate.properties') }}
+          key: Library-Android-v2-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt', 'ProjectSettings/ProjectSettings.asset', 'ProjectSettings/GraphicsSettings.asset', 'Assets/Plugins/Android/AndroidManifest.xml', 'Assets/Plugins/Android/mainTemplate.gradle', 'Assets/Plugins/Android/gradleTemplate.properties') }}
           # Key bumped to v2: the v1 cache was POISONED — the build that
           # changed targetSdk to 34 ran with a restore-keys-restored stale
           # Library and then saved that stale Library under the new key,
