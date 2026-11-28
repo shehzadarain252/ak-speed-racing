@@ -2,9 +2,11 @@
 #
 # What it does:
 #   1. Checks out the project, restores the cached Unity Library folder.
-#   2. Activates the Unity Personal license ONLINE from UNITY_EMAIL +
-#      UNITY_PASSWORD (manual .ulf activation no longer works for Personal
-#      licences — Unity removed it; UNITY_LICENSE may be left empty).
+#   2. Activates the Unity Personal license ONLINE with
+#      game-ci/unity-activate@v2 from UNITY_EMAIL + UNITY_PASSWORD
+#      (the builder itself only accepts a UNITY_LICENSE file or a
+#      UNITY_SERIAL — email/password alone do NOT activate it;
+#      manual .ulf activation no longer works for Personal licences).
 #   3. Builds an unsigned test APK. (The signed AAB job was removed on
 #      2026-11-28: GitHub rejects `secrets` in a job `if:`, which broke
 #      every dispatch; the AAB job comes back once the keystore secrets
@@ -54,6 +56,15 @@ jobs:
           key: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}
           restore-keys: |
             Library-Android-
+
+      - name: Activate Unity license
+        uses: game-ci/unity-activate@v2
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          unityVersion: ${{ env.UNITY_VERSION }}
 
       - name: Build APK
         uses: game-ci/unity-builder@v4
