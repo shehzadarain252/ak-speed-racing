@@ -65,7 +65,7 @@ jobs:
           # cache key: the manifest merger reads minSdk from the generated
           # launcher manifest, and a stale cached Library/Bee kept the old
           # minSdk 23 even after the custom manifest forced 24.
-          key: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt', 'ProjectSettings/ProjectSettings.asset', 'Assets/Plugins/Android/AndroidManifest.xml') }}
+          key: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt', 'ProjectSettings/ProjectSettings.asset', 'Assets/Plugins/Android/AndroidManifest.xml', 'Assets/Plugins/Android/mainTemplate.gradle') }}
           restore-keys: |
             Library-Android-
 
