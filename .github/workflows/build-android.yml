@@ -87,6 +87,12 @@ jobs:
           androidVersionCode: 1
           buildName: AKSpeedRacing
           skipActivation: true
+          # The container must reach packages.google.com (Firebase) and
+          # package.openupm.com (AdMob) to resolve UPM packages — there is
+          # no packages-lock.json committed, so every build resolves from
+          # the network. The default Docker bridge DNS failed to resolve
+          # packages.google.com (ENOTFOUND), so use the host network.
+          useHostNetwork: true
           # No keystore here on purpose: first builds are unsigned test builds.
           # The signed AAB job below handles the release artifact.
 
