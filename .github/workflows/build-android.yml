@@ -76,6 +76,20 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
 
+      - name: Diagnose package registry reachability
+        # The build cannot resolve Firebase packages from packages.google.com
+        # (ENOTFOUND) even with host networking. Find out whether the
+        # runner host itself can reach the registry.
+        run: |
+          echo "--- nslookup packages.google.com ---"
+          nslookup packages.google.com || true
+          echo "--- curl packages.google.com ---"
+          curl -sI --max-time 15 https://packages.google.com/ | head -5 || true
+          echo "--- curl package.openupm.com ---"
+          curl -sI --max-time 15 https://package.openupm.com/ | head -5 || true
+          echo "--- proxy env ---"
+          env | grep -i proxy || echo "no proxy env"
+
       - name: Build APK
         # CLI-based builder (v6) shares the v3 activator's licensing state,
         # so no UNITY_LICENSE is needed. skipActivation: the seat was
