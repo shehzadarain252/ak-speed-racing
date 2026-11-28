@@ -5,6 +5,8 @@
 # Save that .ulf file's contents as the GitHub secret UNITY_LICENSE.
 # Unity Personal (free) only needs this one-time manual activation per
 # Unity version. See BUILD_GUIDE.md for the full step-by-step.
+# NOTE: GitHub did not register this workflow on the first push
+# (2026-11-28); this comment re-triggers registration.
 
 name: Get Unity license activation file
 
