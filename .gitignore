@@ -21,3 +21,6 @@
 # OS
 .DS_Store
 Thumbs.db
+
+# Unity manual activation file (machine-specific, never commit)
+*.alf
