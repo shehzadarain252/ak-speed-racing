@@ -20,8 +20,11 @@ android {
     defaultConfig {
         // minSdkVersion HARDCODED to 23: matches PlayerSettings (the hand-written
         // minimal ProjectSettings.asset does not apply androidMinSdkVersion).
-        // Firebase 13.0.0 (Analytics 23.0.0, Crashlytics 19.0.0) needs only 21,
-        // so 23 satisfies every library and the launcher stays at 23 too.
+        // Firebase 12.0.0 (Analytics 22.0.0, Crashlytics 19.0.0) needs only 21
+        // and Kotlin stdlib 1.8.22, so 23 satisfies every library and the
+        // launcher stays at 23 too. (Firebase 13.0.0 was tried first: it
+        // pulls Kotlin stdlib 2.0.21, which the R8/D8 in AGP 7.5.1 cannot
+        // dex — it crashes with com.android.tools.r8.kotlin.H.)
         minSdkVersion 23
         targetSdkVersion **TARGETSDKVERSION**
         ndk {
