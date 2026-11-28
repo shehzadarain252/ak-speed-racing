@@ -9,4 +9,3 @@
 -r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.UnityWebRequestModule.dll
 -r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.VideoModule.dll
 -r:/opt/unity/Editor/Data/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll
--r:/opt/unity/Editor/Data/Managed/UnityEditor.CoreModule.dll
