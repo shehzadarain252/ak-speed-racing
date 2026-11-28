@@ -59,36 +59,33 @@ jobs:
           restore-keys: |
             Library-Android-
 
-      - name: Activate Unity license (manual)
-        # The Unity account has a Personal seat listed as "Not activated"
-        # (see id.unity.com > My Seats). The editor in batchmode cannot
-        # bootstrap it: it requests the headless entitlement and Unity's
-        # server returns 0 entitlements for a seat that was never
-        # activated. Activate the seat with the GUI editor under a
-        # virtual display (xvfb), which is how a "Not activated" seat is
-        # normally activated, then hand the license file to the builder.
-        timeout-minutes: 20
-        run: |
-          mkdir -p "$RUNNER_TEMP/_github_home"
-          docker run --rm \
-            --workdir /github/workspace \
-            -e UNITY_EMAIL -e UNITY_PASSWORD \
-            -e HOME=/github/home \
-            -v "$RUNNER_TEMP/_github_home:/github/home" \
-            -v "$GITHUB_WORKSPACE:/github/workspace" \
-            unityci/editor:ubuntu-2022.3.62f1-linux-il2cpp-3 \
-            bash -c 'if ! command -v xvfb-run >/dev/null 2>&1; then apt-get update -qq && apt-get install -y -qq xvfb; fi; xvfb-run -a unity-editor -quit -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" -projectPath /github/workspace -logFile /dev/stdout'
-          LICENSE_FILE="$RUNNER_TEMP/_github_home/.local/share/unity3d/Unity/Unity_lic.ulf"
-          if [ -f "$LICENSE_FILE" ]; then
-            echo "License file created, passing it to the builder."
-            { echo "UNITY_LICENSE<<UNITY_LICENSE_EOF"; cat "$LICENSE_FILE"; echo "UNITY_LICENSE_EOF"; } >> "$GITHUB_ENV"
-          else
-            echo "ERROR: Unity did not create a license file."
-            exit 1
-          fi
+      - name: Activate Unity license
+        # The Unity account has a Personal seat listed as "Not activated".
+        # Batchmode editor cannot bootstrap it (0 entitlements), and the
+        # GUI editor under xvfb hung (likely a license dialog waiting for
+        # a click). Try game-ci's v3 activator, which uses the game-ci CLI
+        # built for the new seat-based licensing.
+        uses: game-ci/unity-activate@v3.0.0-beta.1
         env:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+
+      - name: Hand license to builder
+        # The v3 activator runs on the runner (not in Docker), so copy any
+        # license file it created into the shared home and pass it to the
+        # builder via UNITY_LICENSE.
+        run: |
+          mkdir -p "$RUNNER_TEMP/_github_home/.local/share/unity3d/Unity"
+          for f in "$HOME/.local/share/unity3d/Unity/Unity_lic.ulf" "$RUNNER_TEMP/_github_home/.local/share/unity3d/Unity/Unity_lic.ulf"; do
+            if [ -f "$f" ]; then
+              echo "Found license file: $f"
+              cp "$f" "$RUNNER_TEMP/_github_home/.local/share/unity3d/Unity/Unity_lic.ulf"
+              { echo "UNITY_LICENSE<<UNITY_LICENSE_EOF"; cat "$f"; echo "UNITY_LICENSE_EOF"; } >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          echo "ERROR: No license file created by activation."
+          exit 1
 
       - name: Build APK
         uses: game-ci/unity-builder@v4
