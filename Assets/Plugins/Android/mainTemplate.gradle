@@ -7,6 +7,25 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 **DEPS**}
 
+// Exclude Firebase Analytics + its measurement libraries from the build.
+// The Firebase App package (firebase-app-unity) declares firebase-analytics
+// as an Android dependency, so it is pulled in even though the Analytics
+// UPM package was removed. Its measurement library
+// (play-services-measurement-api 22.0.0) cannot be dexed by the R8/D8
+// bundled with AGP 7.5.1 (Unity 2022.3): the build fails at
+// :launcher:mergeExtDexRelease with 'ERROR:D8:
+// com.android.tools.r8.kotlin.H' + StackOverflowError. Crashlytics does
+// NOT depend on Analytics/measurement, so excluding them is safe; the
+// game keeps Crashlytics + AdMob, and Analytics stays out until the D8
+// issue is resolved (newer AGP/R8).
+configurations.all {
+    exclude group: 'com.google.firebase', module: 'firebase-analytics'
+    exclude group: 'com.google.android.gms', module: 'play-services-measurement-api'
+    exclude group: 'com.google.android.gms', module: 'play-services-measurement'
+    exclude group: 'com.google.android.gms', module: 'play-services-measurement-sdk-api'
+    exclude group: 'com.google.android.gms', module: 'play-services-measurement-base'
+}
+
 android {
     namespace "com.unity3d.player"
     compileSdkVersion **APIVERSION**
@@ -20,11 +39,11 @@ android {
     defaultConfig {
         // minSdkVersion HARDCODED to 23: matches PlayerSettings (the hand-written
         // minimal ProjectSettings.asset does not apply androidMinSdkVersion).
-        // Firebase 12.0.0 (Analytics 22.0.0, Crashlytics 19.0.0) needs only 21
-        // and Kotlin stdlib 1.8.22, so 23 satisfies every library and the
-        // launcher stays at 23 too. (Firebase 13.0.0 was tried first: it
-        // pulls Kotlin stdlib 2.0.21, which the R8/D8 in AGP 7.5.1 cannot
-        // dex — it crashes with com.android.tools.r8.kotlin.H.)
+        // Firebase 12.0.0 (Crashlytics 19.0.0) needs only 21 and Kotlin
+        // stdlib 1.8.22, so 23 satisfies every library and the launcher
+        // stays at 23 too. (Firebase 13.0.0 was tried first: it pulls
+        // Kotlin stdlib 2.0.21, which the R8/D8 in AGP 7.5.1 cannot dex
+        // — it crashes with com.android.tools.r8.kotlin.H.)
         minSdkVersion 23
         targetSdkVersion **TARGETSDKVERSION**
         ndk {
